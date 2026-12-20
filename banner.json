@@ -1,17 +1,33 @@
 {
   "banner": {
     "enabled": true,
-    "id": "march-2027",
-    "message": "A major VeilChat update is planned for March 2027."
+    "id": "march-2027-v2",
+    "message": "March 2027 roadmap is live: new apps, features, and more."
   },
   "updates": {
     "title": "March 2027 roadmap",
     "intro": "We’re working toward a more transparent, polished, and accessible VeilChat. These are goals, not delivery guarantees; statuses may change as work progresses.",
+    "notice": {
+      "title": "Download your Recovery Key",
+      "message": "You can get logged out at any time. Without your Recovery Key, you may not be able to access your account again. Download it now and keep it somewhere safe and private."
+    },
     "items": [
       {
         "id": "public-core",
         "title": "Public GitHub core code",
         "description": "Keep the core code public and make it easier for people to inspect how VeilChat works.",
+        "status": "in_progress"
+      },
+      {
+        "id": "product-polish",
+        "title": "Landing page and feature polish",
+        "description": "Refine the landing page and improve existing features through focused usability work.",
+        "status": "in_progress"
+      },
+      {
+        "id": "donate-page",
+        "title": "Donate page with payment gateway",
+        "description": "A donate page with a secure payment gateway for people who want to support VeilChat. Donations are optional.",
         "status": "in_progress"
       },
       {
@@ -21,16 +37,28 @@
         "status": "planned"
       },
       {
+        "id": "core-features",
+        "title": "Many new core features",
+        "description": "New core features to make everyday chatting smoother, safer, and more useful.",
+        "status": "planned"
+      },
+      {
+        "id": "premium-free",
+        "title": "Premium-level features, free for everyone",
+        "description": "Premium-level features will be available for free. More features are being built beyond these.",
+        "status": "planned"
+      },
+      {
+        "id": "founder-reveal",
+        "title": "Founder face reveal",
+        "description": "The founder will introduce themselves publicly, so you know who is building VeilChat and why.",
+        "status": "planned"
+      },
+      {
         "id": "shorter-legal",
         "title": "Shorter Privacy Policy and Terms",
         "description": "Make the important information easier to understand while keeping the full details available.",
         "status": "planned"
-      },
-      {
-        "id": "product-polish",
-        "title": "Landing page and feature polish",
-        "description": "Refine the landing page and improve existing features through focused usability work.",
-        "status": "in_progress"
       },
       {
         "id": "languages",
