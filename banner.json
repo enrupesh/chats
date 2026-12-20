@@ -1,8 +1,8 @@
 {
   "banner": {
     "enabled": true,
-    "id": "march-2027-v2",
-    "message": "March 2027 roadmap is live: new apps, features, and more."
+    "id": "march-2027-v4",
+    "message": "March 2027 roadmap is live. Download your Recovery Key, you can get logged out anytime."
   },
   "updates": {
     "title": "March 2027 roadmap",
@@ -31,9 +31,15 @@
         "status": "in_progress"
       },
       {
+        "id": "community-review",
+        "title": "Open to community review",
+        "description": "Once the core code is public, we want the GitHub community and independent developers to review it, report problems, and help improve VeilChat. We will share what is found and what we fix.",
+        "status": "planned"
+      },
+      {
         "id": "native-apps",
-        "title": "Android, macOS, Windows, and Linux apps",
-        "description": "Expand platform support so people can use VeilChat across their phones and computers.",
+        "title": "Apps for Android, Windows, macOS, and Linux",
+        "description": "We are building apps for phones and computers. The official Android app is planned for Google Play. Windows, macOS, and Linux apps will follow, and we will announce how to download them when they are ready.",
         "status": "planned"
       },
       {
@@ -44,8 +50,14 @@
       },
       {
         "id": "premium-free",
-        "title": "Premium-level features, free for everyone",
-        "description": "Premium-level features will be available for free. More features are being built beyond these.",
+        "title": "Premium-level features, free",
+        "description": "Premium-level features will be available for free. We are building panic wipe (clear this device’s chats in one tap), QR login for new devices, and expiring invite links. All of it is meant to be simple to use and protected by default. More is on the way.",
+        "status": "planned"
+      },
+      {
+        "id": "hackathon",
+        "title": "Community hackathon",
+        "description": "A community event where developers and designers build ideas for privacy-first chat.",
         "status": "planned"
       },
       {
