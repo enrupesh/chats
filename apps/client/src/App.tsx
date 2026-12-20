@@ -80,6 +80,7 @@ const CareersPage = lazy(() => import("./pages/CareersPage").then((m) => ({ defa
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 const WhitepaperPage = lazy(() => import("./pages/WhitepaperPage").then((m) => ({ default: m.WhitepaperPage })));
 const AdminPage = lazy(() => import("./pages/AdminPage").then((m) => ({ default: m.AdminPage })));
+const UpdatesPage = lazy(() => import("./pages/UpdatesPage").then((m) => ({ default: m.UpdatesPage })));
 
 // Quiet, branded fallback shown while a route chunk is fetched. Sized
 // like the app shell so layout doesn't visibly jump when it appears.
@@ -105,6 +106,8 @@ function RouteFallback() {
 }
 
 export function App() {
+  const location = useLocation();
+  const isUpdatesPage = location.pathname.replace(/\/+$/, "") === "/updates";
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -136,7 +139,7 @@ export function App() {
 
   // Silent presence beacon — pings the server every 30s so the admin
   // panel can report how many users are live on the site right now.
-  usePresence();
+  usePresence(!isUpdatesPage);
 
   // Privacy: blur the entire app when the tab loses focus or is hidden,
   // making screenshots / app-switcher previews far less useful to a
@@ -190,6 +193,7 @@ export function App() {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/updates" element={<UpdatesPage />} />
                 <Route path="/welcome" element={<WelcomePage />} />
                 <Route path="/signup/email" element={<EmailSignupPage />} />
                 <Route path="/signup/phone" element={<PhoneSignupPage />} />
@@ -199,7 +203,7 @@ export function App() {
                 <Route path="/login/random" element={<RandomLoginPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route path="/chats" element={<ChatsPage />} />
-                <Route path="/chats/:peerId" element={<ChatThreadPage />} />
+                <Route path="/chats/:peerId/*" element={<ChatThreadPage />} />
                 <Route path="/profile/:peerId" element={<ProfilePage />} />
                 <Route path="/groups" element={<GroupsPage />} />
                 <Route path="/groups/:groupId" element={<GroupChatPage />} />
@@ -247,7 +251,7 @@ export function App() {
             <PushPermissionPrompt />
             <DailyVerificationGate />
             <ToastViewport />
-            <Analytics />
+            {!isUpdatesPage && <Analytics />}
           </div>
           {/* Privacy screen overlay — sits outside .veil-app-wrapper so it
               is never affected by the blur/brightness filter. Renders only

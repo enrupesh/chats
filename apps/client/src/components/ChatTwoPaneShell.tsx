@@ -23,13 +23,20 @@ export function ChatTwoPaneShell({
   kind,
   activeId,
   children,
+  fillAvailable = false,
 }: {
   kind: "direct" | "group";
   activeId?: string;
   children: ReactNode;
+  fillAvailable?: boolean;
 }) {
   return (
-    <div className="h-full flex bg-bg text-text">
+    <div
+      className={[
+        fillAvailable ? "min-h-0 flex-1" : "h-full",
+        "flex bg-bg text-text",
+      ].join(" ")}
+    >
       <SideRail active="chats" />
       {kind === "direct" ? (
         <InboxListPane currentPeerId={activeId} className="hidden lg:flex" />

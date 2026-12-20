@@ -37,3 +37,7 @@ Secrets are never committed.
 ## License
 
 MIT
+
+## Remote announcement and roadmap
+
+Edit the root `banner.json` on the `main` branch to change the announcement or roadmap without rebuilding the app. The client fetches it from GitHub's raw-content host with caching disabled. Set `banner.enabled` to `false` to hide the banner; change `banner.id` when you want previously-dismissed users to see it again. Roadmap statuses are `planned`, `in_progress`, or `done`.

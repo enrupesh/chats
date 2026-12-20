@@ -1,0 +1,49 @@
+{
+  "banner": {
+    "enabled": true,
+    "id": "march-2027",
+    "message": "A major VeilChat update is planned for March 2027."
+  },
+  "updates": {
+    "title": "March 2027 roadmap",
+    "intro": "We’re working toward a more transparent, polished, and accessible VeilChat. These are goals, not delivery guarantees; statuses may change as work progresses.",
+    "items": [
+      {
+        "id": "public-core",
+        "title": "Public GitHub core code",
+        "description": "Keep the core code public and make it easier for people to inspect how VeilChat works.",
+        "status": "in_progress"
+      },
+      {
+        "id": "native-apps",
+        "title": "Android, macOS, Windows, and Linux apps",
+        "description": "Expand platform support so people can use VeilChat across their phones and computers.",
+        "status": "planned"
+      },
+      {
+        "id": "shorter-legal",
+        "title": "Shorter Privacy Policy and Terms",
+        "description": "Make the important information easier to understand while keeping the full details available.",
+        "status": "planned"
+      },
+      {
+        "id": "product-polish",
+        "title": "Landing page and feature polish",
+        "description": "Refine the landing page and improve existing features through focused usability work.",
+        "status": "in_progress"
+      },
+      {
+        "id": "languages",
+        "title": "Multi-language support",
+        "description": "Make VeilChat and its key product information available in more languages.",
+        "status": "planned"
+      },
+      {
+        "id": "blog",
+        "title": "More blog posts",
+        "description": "Publish useful, clear articles about privacy, security, and product changes.",
+        "status": "planned"
+      }
+    ]
+  }
+}

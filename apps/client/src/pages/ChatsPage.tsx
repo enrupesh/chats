@@ -34,7 +34,7 @@ import { moodCountdownLabel, getActiveMyMood } from "../lib/moodSync";
 import { useFocusState, focusReasonLabel } from "../lib/focusMode";
 import { useNoindex } from "../lib/useDocumentMeta";
 import { PullToRefresh } from "../components/PullToRefresh";
-import { ProductUpdateBanner } from "../components/ProductUpdateBanner";
+import { RemoteAnnouncementBanner } from "../components/RemoteAnnouncementBanner";
 
 export function ChatsPage() {
   useNoindex("Chats · VeilChat");
@@ -275,7 +275,7 @@ export function ChatsPage() {
         </div>
       )}
 
-      <ProductUpdateBanner variant="app" className="mx-3 my-3 sm:mx-4 lg:mx-auto" />
+      <RemoteAnnouncementBanner variant="inbox" className="mx-3 my-3 sm:mx-4 lg:mx-auto" />
 
       {!identity && (
         <div className="p-4 w-full mx-auto lg:max-w-2xl">

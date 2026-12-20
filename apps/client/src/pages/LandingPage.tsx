@@ -5,7 +5,7 @@ import peopleUsingPhones from "../assets/landing/people-using-phones.jpg";
 import smilingWithPhone from "../assets/landing/smiling-with-phone.jpg";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { toPublicAbsoluteUrl } from "../lib/publicAppUrl";
-import { ProductUpdateBanner } from "../components/ProductUpdateBanner";
+import { RemoteAnnouncementBanner } from "../components/RemoteAnnouncementBanner";
 import { TemporaryInboxPromoCard } from "../components/TemporaryInboxPromo";
 
 /**
@@ -33,7 +33,7 @@ export function LandingPage() {
       }}
     >
       <NavBar />
-      <ProductUpdateBanner
+      <RemoteAnnouncementBanner
         variant="landing"
         className="mt-20 pt-2 sm:mt-20 sm:pt-3"
       />

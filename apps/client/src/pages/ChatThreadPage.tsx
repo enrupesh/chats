@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { trpc } from "../lib/trpc";
 import { ChatTwoPaneShell } from "../components/ChatTwoPaneShell";
+import { RemoteAnnouncementBanner } from "../components/RemoteAnnouncementBanner";
 import { TemporaryInboxPromoCard } from "../components/TemporaryInboxPromo";
 import { useAuthStore } from "../lib/store";
 import { useUnlockStore } from "../lib/unlockStore";
@@ -145,6 +146,7 @@ export function ChatThreadPage() {
   if (!peerId) {
     return (
       <main className="h-[100dvh] flex flex-col bg-bg text-text overflow-hidden">
+        <RemoteAnnouncementBanner variant="chat" className="shrink-0" />
         <AppBar title="Chat" back="/chats" />
         <div className="p-4">
           <ErrorMessage>Missing peer id.</ErrorMessage>
@@ -161,14 +163,18 @@ export function ChatThreadPage() {
   return (
     <main className="h-[100dvh] flex flex-col bg-bg text-text overflow-hidden">
       {!identity ? (
-        <>
+        <div className="flex flex-1 min-h-0 flex-col">
+          <RemoteAnnouncementBanner variant="chat" className="shrink-0" />
           <AppBar title="Chat" back="/chats" />
-          <div className="p-4">
+          <div className="flex-1 min-h-0 overflow-y-auto p-4">
             <UnlockGate />
           </div>
-        </>
+        </div>
       ) : (
-        <ChatThreadInner peerId={peerId} />
+        <div className="flex flex-1 min-h-0 flex-col">
+          <RemoteAnnouncementBanner variant="chat" className="shrink-0" />
+          <ChatThreadInner peerId={peerId} />
+        </div>
       )}
     </main>
   );
@@ -933,7 +939,7 @@ function ChatThreadInner({ peerId }: { peerId: string }) {
       : null;
 
   return (
-    <ChatTwoPaneShell kind="direct" activeId={peerId}>
+    <ChatTwoPaneShell kind="direct" activeId={peerId} fillAvailable>
     <div
       className="flex flex-col flex-1 min-h-0"
       data-veil-accent={accentSwatch ? accentScopeId : undefined}

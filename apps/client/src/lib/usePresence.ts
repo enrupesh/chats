@@ -15,7 +15,8 @@ function getSessionId(): string {
 
 async function sendPing(): Promise<void> {
   // Do not let internal admin/status visits pollute public visitor analytics.
-  if (window.location.pathname === "/raka98" || window.location.pathname === "/status") {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (path === "/raka98" || path === "/status" || path === "/updates") {
     return;
   }
   try {
@@ -37,10 +38,11 @@ async function sendPing(): Promise<void> {
   }
 }
 
-export function usePresence(): void {
+export function usePresence(enabled = true): void {
   useEffect(() => {
+    if (!enabled) return;
     void sendPing();
     const id = setInterval(() => { void sendPing(); }, PING_INTERVAL);
     return () => clearInterval(id);
-  }, []);
+  }, [enabled]);
 }
