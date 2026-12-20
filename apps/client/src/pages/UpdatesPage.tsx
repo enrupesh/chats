@@ -42,7 +42,6 @@ export function UpdatesPage() {
           setError(true);
         }
       });
-
     return () => controller.abort();
   }, [attempt]);
 
@@ -70,6 +69,20 @@ export function UpdatesPage() {
               </p>
             </header>
 
+            {config.updates.notice && (
+              <aside
+                role="note"
+                className="mt-8 rounded-2xl border border-[#9AE6B4]/30 bg-[#9AE6B4]/10 p-5 sm:p-6"
+              >
+                <h2 className="text-lg font-semibold text-[#9AE6B4] sm:text-xl">
+                  {config.updates.notice.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
+                  {config.updates.notice.message}
+                </p>
+              </aside>
+            )}
+
             <ol className="mt-8 space-y-3 sm:mt-10">
               {config.updates.items.map((item) => (
                 <li
@@ -92,6 +105,10 @@ export function UpdatesPage() {
                 </li>
               ))}
             </ol>
+
+            <p className="mt-10 text-center text-sm text-white/45">
+              Thank you for being early. veilchat.me
+            </p>
           </>
         ) : (
           <section className="mt-16 rounded-2xl border border-white/10 bg-white/[0.035] p-6 sm:mt-20 sm:p-8">
