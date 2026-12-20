@@ -7,6 +7,11 @@ export type RoadmapItem = {
   status: RoadmapStatus;
 };
 
+export type AnnouncementNotice = {
+  title: string;
+  message: string;
+};
+
 export type AnnouncementConfig = {
   banner: {
     enabled: boolean;
@@ -16,6 +21,7 @@ export type AnnouncementConfig = {
   updates: {
     title: string;
     intro: string;
+    notice?: AnnouncementNotice;
     items: RoadmapItem[];
   };
 };
@@ -42,12 +48,10 @@ function parseRoadmapItem(value: unknown, index: number): RoadmapItem {
   if (!isRecord(value)) {
     throw new Error(`Announcement config has an invalid roadmap item at ${index}.`);
   }
-
   const status = value.status;
   if (status !== "planned" && status !== "in_progress" && status !== "done") {
     throw new Error(`Announcement config has an invalid status at item ${index}.`);
   }
-
   return {
     id: readText(value.id, `item ${index} id`, 80),
     title: readText(value.title, `item ${index} title`, 160),
@@ -56,11 +60,21 @@ function parseRoadmapItem(value: unknown, index: number): RoadmapItem {
   };
 }
 
+function parseNotice(value: unknown): AnnouncementNotice | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!isRecord(value)) {
+    throw new Error("Announcement config has an invalid notice.");
+  }
+  return {
+    title: readText(value.title, "notice title", 160),
+    message: readText(value.message, "notice message", 600),
+  };
+}
+
 function parseAnnouncementConfig(value: unknown): AnnouncementConfig {
   if (!isRecord(value) || !isRecord(value.banner) || !isRecord(value.updates)) {
     throw new Error("Announcement config is missing required sections.");
   }
-
   const { banner, updates } = value;
   if (typeof banner.enabled !== "boolean") {
     throw new Error("Announcement config has an invalid banner enabled flag.");
@@ -68,7 +82,6 @@ function parseAnnouncementConfig(value: unknown): AnnouncementConfig {
   if (!Array.isArray(updates.items) || updates.items.length > 30) {
     throw new Error("Announcement config has an invalid roadmap.");
   }
-
   return {
     banner: {
       enabled: banner.enabled,
@@ -78,6 +91,7 @@ function parseAnnouncementConfig(value: unknown): AnnouncementConfig {
     updates: {
       title: readText(updates.title, "updates title", 160),
       intro: readText(updates.intro, "updates intro", 1200),
+      notice: parseNotice(updates.notice),
       items: updates.items.map(parseRoadmapItem),
     },
   };
@@ -93,13 +107,11 @@ export async function fetchAnnouncementConfig(
   if (!response.ok) {
     throw new Error(`Announcement config request failed (${response.status}).`);
   }
-
   let payload: unknown;
   try {
     payload = await response.json();
   } catch {
     throw new Error("Announcement config is not valid JSON.");
   }
-
   return parseAnnouncementConfig(payload);
 }
